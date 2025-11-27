@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список задач</title>
+</head>
+<body>
+    <h1>Список задач</h1>
+
+    <!-- Форма добавления задачи -->
+    <form action="/add" method="POST">
+        <input type="text" name="task_text" placeholder="Введите задачу">
+        <button type="submit">Добавить</button>
+    </form>
+
+    <!-- Список задач -->
+    <h2>Все задачи:</h2>
+    <ul>
+        {% for task in tasks %}
+        <li>
+            {{ task.task }}
+            <!-- Форма удаления задачи -->
+            <form action="/delete" method="POST" style="display:inline;">
+                <input type="hidden" name="task_text" value="{{ task.task }}">
+                <button type="submit">Удалить</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Задачи</title>
+</head>
+<body>
+    <h1>Задачи</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task_text">
+        <button>Добавить</button>
+    </form>
+
+
+
+    <h2>Список:</h2>
+    <ul>
+    {% if tasks %}
+        {% for task in tasks %}
+            <li>{{ task.task }}</li>
+        <a href="/task/delete/{{task.id}}" > Удалить заметку</a>
+        {% endfor %}
+    {% else %}
+        <li>Нет задач</li>
+    {% endif %}
+    </ul>
+</body>
+</html>
